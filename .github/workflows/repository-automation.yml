@@ -1,0 +1,36 @@
+name: Repository Automation
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-repository:
+    name: Validate Repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Display event metadata
+        shell: bash
+        run: |
+          echo "===== Event Metadata ====="
+
+          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Repository: %s\n' "$GITHUB_REPOSITORY"
+          printf 'Reference: %s\n' "$GITHUB_REF"
+          printf 'Reference name: %s\n' "$GITHUB_REF_NAME"
+          printf 'Reference type: %s\n' "$GITHUB_REF_TYPE"
+          printf 'Commit SHA: %s\n' "$GITHUB_SHA"
+          printf 'Actor: %s\n' "$GITHUB_ACTOR"
+          printf 'Run ID: %s\n' "$GITHUB_RUN_ID"
+
+      - name: Validate repository
+        shell: bash
+        run: bash scripts/validate-repository.sh
