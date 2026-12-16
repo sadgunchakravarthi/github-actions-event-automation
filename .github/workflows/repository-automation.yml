@@ -2,6 +2,13 @@ name: Repository Automation
 
 on:
   push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+      - "release/**"
+      - "!feature/wip/**"
+      - "feature/wip/approved/**"
 
 permissions:
   contents: read

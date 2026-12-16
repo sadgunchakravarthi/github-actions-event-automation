@@ -1,0 +1,25 @@
+name: Lab - Branch Exclusion
+
+on:
+  push:
+    branches-ignore:
+      - "lab/branch-ignore-block/**"
+
+permissions: {}
+
+jobs:
+  inspect-branch:
+    name: Inspect Branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display branch information
+        shell: bash
+        run: |
+          echo "===== Branch Exclusion Experiment ====="
+
+          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Branch: %s\n' "$GITHUB_REF_NAME"
+          printf 'Reference: %s\n' "$GITHUB_REF"
+
+          echo "This branch was not excluded."
