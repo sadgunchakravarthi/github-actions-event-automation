@@ -79,3 +79,5 @@ See docs/event-trigger-matrix.md for execution status.
 - Python
 
 Path-filter documentation experiment.
+
+Path exclusion lab: documentation change.
