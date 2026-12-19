@@ -48,3 +48,5 @@ jobs:
       - name: Validate repository
         shell: bash
         run: bash scripts/validate-repository.sh
+
+# Path filter experiment: workflow change.
