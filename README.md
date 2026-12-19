@@ -77,3 +77,5 @@ See docs/event-trigger-matrix.md for execution status.
 - GitHub-hosted Ubuntu runners
 - Bash
 - Python
+
+Path-filter documentation experiment.

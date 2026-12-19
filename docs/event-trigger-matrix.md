@@ -20,3 +20,5 @@ Path exclusion experiments are preserved under
 labs/event-experiments/.
 
 Record actual workflow results before marking tests verified.
+
+Documentation-only path filter experiment.
