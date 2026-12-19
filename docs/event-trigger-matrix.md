@@ -1,16 +1,22 @@
-# Event Trigger Matrix
+## Milestone 03 - Path-Based Automation
 
-## Milestone 01
+| Branch              | Changed files                  | Expected | Status  |
+| ------------------- | ------------------------------ | -------- | ------- |
+| main                | Workflow configuration         | Run      | Pending |
+| feature/payment/api | src/app.py                     | Run      | Pending |
+| feature/payment/api | tests/test_app.py              | Run      | Pending |
+| feature/payment/api | scripts/validate-repository.sh | Run      | Pending |
+| feature/payment/api | .github/workflows/             | Run      | Pending |
+| feature/payment/api | README.md and docs/            | No run   | Pending |
+| feature/payment/api | Source and documentation       | Run      | Pending |
+| scratch/testing     | src/app.py                     | No run   | Pending |
+| feature/wip/login   | src/app.py                     | No run   | Pending |
+| main                | No changed files               | No run   | Pending |
+| Tag push            | Not applicable                 | No run   | Pending |
 
-| Event                  | Filters        | Workflow              | Expected             | Status  |
-| ---------------------- | -------------- | --------------------- | -------------------- | ------- |
-| Push to main           | None           | Repository Automation | Run                  | Pending |
-| Push to feature branch | None           | Repository Automation | Run                  | Pending |
-| Documentation push     | None           | Repository Automation | Run                  | Pending |
-| Tag push               | None           | Repository Automation | Run                  | Pending |
-| Local commit only      | Not applicable | None                  | No run               | Pending |
-| Pull request activity  | Not configured | None                  | No run from PR event | Pending |
-| Manual dispatch        | Not configured | None                  | Unavailable          | Pending |
-| Schedule               | Not configured | None                  | No run               | Pending |
+Both the branch filter and path filter must match.
 
-Execution results must be verified before updating the status.
+Path exclusion experiments are preserved under
+labs/event-experiments/.
+
+Record actual workflow results before marking tests verified.

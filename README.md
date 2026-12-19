@@ -12,30 +12,42 @@ to repository events and performs appropriate engineering tasks.
 
 - Push-triggered repository validation
 - Branch-based workflow filtering
-- Glob pattern matching
-- Negative branch patterns
+- Glob patterns and negative branch patterns
 - Branch re-inclusion using pattern ordering
+- Changed-file filtering
 - Automatic repository checkout
 - Safe event metadata reporting
-- Repository structure validation
-- Python syntax validation
-- Application execution
-- Automated unit testing
+- Repository structure and Python syntax validation
+- Application execution and automated unit testing
 - Least-privilege workflow permissions
 
 ## Branch Trigger Policy
 
-The repository automation workflow validates pushes to:
+Included branches:
 
 - main
 - develop
 - feature/\*\*
 - release/\*\*
 
-Branches matching feature/wip/** are excluded, except
-branches matching feature/wip/approved/**.
+Excluded branches matching feature/wip/** are re-included
+when they match feature/wip/approved/**.
 
 Tag pushes are not included in the current trigger policy.
+
+## Path Trigger Policy
+
+Validation runs for eligible branch pushes affecting:
+
+- src/
+- tests/
+- scripts/
+- .github/workflows/
+- .gitattributes
+
+Documentation-only changes do not trigger validation.
+
+Both branch and path filters must be satisfied.
 
 ## Local Validation
 
@@ -45,20 +57,19 @@ Run from the repository root:
 
 ## Experiments
 
-Experimental workflow templates are stored in:
+Inactive experimental workflow templates are stored in:
 
     labs/event-experiments/
 
-These templates are inactive until placed in
-.github/workflows/ on an appropriate experiment branch.
+Activate templates only on controlled experiment branches.
 
 ## Project Progress
 
-Milestone 01: Architecture and baseline push automation.
+- Milestone 01: Baseline push automation
+- Milestone 02: Branch-based automation
+- Milestone 03: Path-based automation
 
-Milestone 02: Branch-based automation.
-
-See docs/event-trigger-matrix.md for verification status.
+See docs/event-trigger-matrix.md for execution status.
 
 ## Technology
 
