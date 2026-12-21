@@ -1,18 +1,16 @@
-## Milestone 04 - Tag-Driven Release Automation
+## Milestone 05 - Pull Request Automation
 
-| Event                   | Reference        | Expected workflow     | Expected                 | Status        |
-| ----------------------- | ---------------- | --------------------- | ------------------------ | ------------- |
-| Relevant branch push    | main             | Repository Automation | Run                      | Pending       |
-| Documentation-only push | main             | Repository Automation | No run                   | Pending       |
-| New tag push            | v1.0.0           | Release Validation    | Run                      | Pending       |
-| New tag push            | v1.1.0           | Release Validation    | Run                      | Pending       |
-| New tag push            | v2.0.0           | Release Validation    | Run                      | Not attempted |
-| New tag push            | v1.0.0-rc.1      | Release Validation    | No run                   | Pending       |
-| Local tag creation      | v1.0.0           | None                  | No run                   | Pending       |
-| Existing tag update     | Matching version | Release Validation    | Job skipped if triggered | Not attempted |
+| Event          | Base    | Changed files       | Expected PR workflow | Status  |
+| -------------- | ------- | ------------------- | -------------------- | ------- |
+| Open PR        | main    | src/                | Run                  | Pending |
+| Update PR head | main    | Relevant PR changes | Run                  | Pending |
+| Reopen PR      | main    | Relevant PR changes | Run                  | Pending |
+| Open PR        | develop | src/                | No run               | Pending |
+| Open PR        | main    | Documentation only  | No run               | Pending |
+| Close PR       | main    | Relevant changes    | No run               | Pending |
 
-Release validation reuses scripts/validate-repository.sh.
+Pull request branch filters evaluate the destination
+(base) branch.
 
-Path filters are not evaluated for tag pushes.
-
-No actual packages, GitHub releases or deployments are created.
+Push and pull request workflows may both run when new
+commits are pushed to the head branch of an open PR.

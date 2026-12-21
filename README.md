@@ -88,3 +88,11 @@ See docs/event-trigger-matrix.md for execution status.
 - GitHub-hosted Ubuntu runners
 - Bash
 - Python
+
+## Pull Request Validation
+
+Pull requests targeting main automatically trigger validation
+when relevant application or automation files are changed.
+
+The workflow validates the proposed merged result using the
+shared repository validation script.
