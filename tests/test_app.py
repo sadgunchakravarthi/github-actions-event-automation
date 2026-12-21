@@ -1,4 +1,3 @@
-
 import unittest
 
 from src.app import greet
@@ -16,6 +15,12 @@ class TestApplication(unittest.TestCase):
         self.assertEqual(
             greet("Developer"),
             "Hello, Developer!"
+        )
+
+    def test_greet_multiword_name(self):
+        self.assertEqual(
+            greet("GitHub Actions"),
+            "Hello, GitHub Actions!"
         )
 
 
