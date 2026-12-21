@@ -5,39 +5,38 @@ repository automation.
 
 ## Objective
 
-Build a secure, maintainable automation system that responds
-to repository events and performs appropriate engineering tasks.
+Build a secure and maintainable automation system that responds
+to repository events.
 
 ## Current Capabilities
 
 - Push-triggered repository validation
-- Branch-based workflow filtering
-- Glob patterns and negative branch patterns
-- Branch re-inclusion using pattern ordering
-- Changed-file filtering
+- Branch and path filtering
+- Glob and negative patterns
+- Tag-triggered release validation
+- Stable version-format validation
 - Automatic repository checkout
 - Safe event metadata reporting
-- Repository structure and Python syntax validation
-- Application execution and automated unit testing
+- Repository structure validation
+- Python syntax validation
+- Application execution and unit testing
 - Least-privilege workflow permissions
 
 ## Branch Trigger Policy
 
-Included branches:
+Repository validation runs on eligible pushes to:
 
 - main
 - develop
 - feature/\*\*
 - release/\*\*
 
-Excluded branches matching feature/wip/** are re-included
-when they match feature/wip/approved/**.
-
-Tag pushes are not included in the current trigger policy.
+Branches matching feature/wip/** are excluded except
+feature/wip/approved/**.
 
 ## Path Trigger Policy
 
-Validation runs for eligible branch pushes affecting:
+Eligible branch pushes must affect:
 
 - src/
 - tests/
@@ -47,7 +46,20 @@ Validation runs for eligible branch pushes affecting:
 
 Documentation-only changes do not trigger validation.
 
-Both branch and path filters must be satisfied.
+## Release Trigger Policy
+
+The Release Validation workflow responds to newly pushed
+stable version tags, such as:
+
+- v1.0.0
+- v1.1.0
+- v2.0.0
+
+The workflow verifies the version format and validates
+the source code associated with the tagged commit.
+
+Releases are simulated. No packages are published and
+no applications are deployed.
 
 ## Local Validation
 
@@ -61,13 +73,12 @@ Inactive experimental workflow templates are stored in:
 
     labs/event-experiments/
 
-Activate templates only on controlled experiment branches.
-
 ## Project Progress
 
 - Milestone 01: Baseline push automation
 - Milestone 02: Branch-based automation
 - Milestone 03: Path-based automation
+- Milestone 04: Tag-driven release automation
 
 See docs/event-trigger-matrix.md for execution status.
 

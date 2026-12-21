@@ -1,0 +1,60 @@
+name: Release Validation
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-release:
+    name: Validate Release
+    if: github.event.created == true
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate version tag
+        shell: bash
+        run: |
+          VERSION_PATTERN='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+
+          if [[ ! "$GITHUB_REF_NAME" =~ $VERSION_PATTERN ]]; then
+            printf 'Invalid release version: %s\n' "$GITHUB_REF_NAME"
+            exit 1
+          fi
+
+          printf 'Valid release version: %s\n' "$GITHUB_REF_NAME"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Display release metadata
+        shell: bash
+        run: |
+          echo "===== Release Metadata ====="
+
+          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Repository: %s\n' "$GITHUB_REPOSITORY"
+          printf 'Reference: %s\n' "$GITHUB_REF"
+          printf 'Version: %s\n' "$GITHUB_REF_NAME"
+          printf 'Reference type: %s\n' "$GITHUB_REF_TYPE"
+          printf 'Event SHA: %s\n' "$GITHUB_SHA"
+          printf 'Checked-out commit: %s\n' "$(git rev-parse HEAD)"
+          printf 'Actor: %s\n' "$GITHUB_ACTOR"
+
+      - name: Validate release source
+        shell: bash
+        run: bash scripts/validate-repository.sh
+
+      - name: Simulate release
+        shell: bash
+        run: |
+          printf 'Release %s validated successfully.\n' "$GITHUB_REF_NAME"
+
+          echo "Release simulation completed."
+          echo "No packages were published."
+          echo "No application was deployed."

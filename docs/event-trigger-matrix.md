@@ -1,22 +1,18 @@
-## Milestone 03 - Path-Based Automation
+## Milestone 04 - Tag-Driven Release Automation
 
-| Branch              | Changed files                  | Expected | Status  |
-| ------------------- | ------------------------------ | -------- | ------- |
-| main                | Workflow configuration         | Run      | Pending |
-| feature/payment/api | src/app.py                     | Run      | Pending |
-| feature/payment/api | tests/test_app.py              | Run      | Pending |
-| feature/payment/api | scripts/validate-repository.sh | Run      | Pending |
-| feature/payment/api | .github/workflows/             | Run      | Pending |
-| feature/payment/api | README.md and docs/            | No run   | Pending |
-| feature/payment/api | Source and documentation       | Run      | Pending |
-| scratch/testing     | src/app.py                     | No run   | Pending |
-| feature/wip/login   | src/app.py                     | No run   | Pending |
-| main                | No changed files               | No run   | Pending |
-| Tag push            | Not applicable                 | No run   | Pending |
+| Event                   | Reference        | Expected workflow     | Expected                 | Status        |
+| ----------------------- | ---------------- | --------------------- | ------------------------ | ------------- |
+| Relevant branch push    | main             | Repository Automation | Run                      | Pending       |
+| Documentation-only push | main             | Repository Automation | No run                   | Pending       |
+| New tag push            | v1.0.0           | Release Validation    | Run                      | Pending       |
+| New tag push            | v1.1.0           | Release Validation    | Run                      | Pending       |
+| New tag push            | v2.0.0           | Release Validation    | Run                      | Not attempted |
+| New tag push            | v1.0.0-rc.1      | Release Validation    | No run                   | Pending       |
+| Local tag creation      | v1.0.0           | None                  | No run                   | Pending       |
+| Existing tag update     | Matching version | Release Validation    | Job skipped if triggered | Not attempted |
 
-Both the branch filter and path filter must match.
+Release validation reuses scripts/validate-repository.sh.
 
-Path exclusion experiments are preserved under
-labs/event-experiments/.
+Path filters are not evaluated for tag pushes.
 
-Record actual workflow results before marking tests verified.
+No actual packages, GitHub releases or deployments are created.
