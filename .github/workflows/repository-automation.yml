@@ -10,6 +10,13 @@ on:
       - "!feature/wip/**"
       - "feature/wip/approved/**"
 
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - ".gitattributes"
+
 permissions:
   contents: read
 

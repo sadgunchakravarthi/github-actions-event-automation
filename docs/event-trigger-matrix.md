@@ -1,16 +1,16 @@
-# Event Trigger Matrix
+## Milestone 05 - Pull Request Automation
 
-## Milestone 01
+| Event          | Base    | Changed files       | Expected PR workflow | Status  |
+| -------------- | ------- | ------------------- | -------------------- | ------- |
+| Open PR        | main    | src/                | Run                  | Pending |
+| Update PR head | main    | Relevant PR changes | Run                  | Pending |
+| Reopen PR      | main    | Relevant PR changes | Run                  | Pending |
+| Open PR        | develop | src/                | No run               | Pending |
+| Open PR        | main    | Documentation only  | No run               | Pending |
+| Close PR       | main    | Relevant changes    | No run               | Pending |
 
-| Event                  | Filters        | Workflow              | Expected             | Status  |
-| ---------------------- | -------------- | --------------------- | -------------------- | ------- |
-| Push to main           | None           | Repository Automation | Run                  | Pending |
-| Push to feature branch | None           | Repository Automation | Run                  | Pending |
-| Documentation push     | None           | Repository Automation | Run                  | Pending |
-| Tag push               | None           | Repository Automation | Run                  | Pending |
-| Local commit only      | Not applicable | None                  | No run               | Pending |
-| Pull request activity  | Not configured | None                  | No run from PR event | Pending |
-| Manual dispatch        | Not configured | None                  | Unavailable          | Pending |
-| Schedule               | Not configured | None                  | No run               | Pending |
+Pull request branch filters evaluate the destination
+(base) branch.
 
-Execution results must be verified before updating the status.
+Push and pull request workflows may both run when new
+commits are pushed to the head branch of an open PR.

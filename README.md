@@ -5,37 +5,61 @@ repository automation.
 
 ## Objective
 
-Build a secure, maintainable automation system that responds
-to repository events and performs appropriate engineering tasks.
+Build a secure and maintainable automation system that responds
+to repository events.
 
 ## Current Capabilities
 
 - Push-triggered repository validation
-- Branch-based workflow filtering
-- Glob pattern matching
-- Negative branch patterns
-- Branch re-inclusion using pattern ordering
+- Branch and path filtering
+- Glob and negative patterns
+- Tag-triggered release validation
+- Stable version-format validation
 - Automatic repository checkout
 - Safe event metadata reporting
 - Repository structure validation
 - Python syntax validation
-- Application execution
-- Automated unit testing
+- Application execution and unit testing
 - Least-privilege workflow permissions
 
 ## Branch Trigger Policy
 
-The repository automation workflow validates pushes to:
+Repository validation runs on eligible pushes to:
 
 - main
 - develop
 - feature/\*\*
 - release/\*\*
 
-Branches matching feature/wip/** are excluded, except
-branches matching feature/wip/approved/**.
+Branches matching feature/wip/** are excluded except
+feature/wip/approved/**.
 
-Tag pushes are not included in the current trigger policy.
+## Path Trigger Policy
+
+Eligible branch pushes must affect:
+
+- src/
+- tests/
+- scripts/
+- .github/workflows/
+- .gitattributes
+
+Documentation-only changes do not trigger validation.
+
+## Release Trigger Policy
+
+The Release Validation workflow responds to newly pushed
+stable version tags, such as:
+
+- v1.0.0
+- v1.1.0
+- v2.0.0
+
+The workflow verifies the version format and validates
+the source code associated with the tagged commit.
+
+Releases are simulated. No packages are published and
+no applications are deployed.
 
 ## Local Validation
 
@@ -45,20 +69,18 @@ Run from the repository root:
 
 ## Experiments
 
-Experimental workflow templates are stored in:
+Inactive experimental workflow templates are stored in:
 
     labs/event-experiments/
 
-These templates are inactive until placed in
-.github/workflows/ on an appropriate experiment branch.
-
 ## Project Progress
 
-Milestone 01: Architecture and baseline push automation.
+- Milestone 01: Baseline push automation
+- Milestone 02: Branch-based automation
+- Milestone 03: Path-based automation
+- Milestone 04: Tag-driven release automation
 
-Milestone 02: Branch-based automation.
-
-See docs/event-trigger-matrix.md for verification status.
+See docs/event-trigger-matrix.md for execution status.
 
 ## Technology
 
@@ -66,3 +88,11 @@ See docs/event-trigger-matrix.md for verification status.
 - GitHub-hosted Ubuntu runners
 - Bash
 - Python
+
+## Pull Request Validation
+
+Pull requests targeting main automatically trigger validation
+when relevant application or automation files are changed.
+
+The workflow validates the proposed merged result using the
+shared repository validation script.
