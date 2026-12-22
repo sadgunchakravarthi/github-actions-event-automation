@@ -1,0 +1,31 @@
+name: Pull Request Lifecycle
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  report-merge:
+    name: Report Successful Merge
+
+    if: github.event.pull_request.merged == true
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display merge information
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          echo "===== Pull Request Merged ====="
+          printf 'Pull request: #%s\n' "$PR_NUMBER"
+          printf 'Repository: %s\n' "$GITHUB_REPOSITORY"
+          printf 'Reference: %s\n' "$GITHUB_REF"
+          printf 'Actor: %s\n' "$GITHUB_ACTOR"
+          echo "Changes successfully merged."
