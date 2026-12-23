@@ -1,0 +1,51 @@
+name: Event Behavior Lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Select experiment"
+        required: true
+        type: choice
+        default: success
+        options:
+          - success
+          - failure
+          - skip
+
+      message:
+        description: "Message to display"
+        required: false
+        type: string
+        default: "Hello, GitHub"
+
+permissions: {}
+
+jobs:
+  event-lab:
+    name: Event Behavior Experiment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display experiment information
+        shell: bash
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          LAB_MESSAGE: ${{ inputs.message }}
+        run: |
+          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Scenario: %s\n' "$SCENARIO"
+          printf 'Message: %q\n' "$LAB_MESSAGE"
+
+      - name: Simulate intentional failure
+        if: inputs.scenario == 'failure'
+        shell: bash
+        run: |
+          echo "Simulating an intentional failure."
+          exit 1
+
+      - name: Execute successful operation
+        if: inputs.scenario == 'success'
+        shell: bash
+        run: |
+          echo "Operation completed successfully."
