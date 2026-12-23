@@ -17,6 +17,23 @@ on:
       - ".github/workflows/**"
       - ".gitattributes"
 
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+    branches:
+      - main
+
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - ".gitattributes"
+
 permissions:
   contents: read
 
@@ -33,7 +50,9 @@ jobs:
 
       - name: Display event metadata
         shell: bash
-        run: python3 scripts/inspect-event.py
+        run: |
+          python3 scripts/inspect-event.py
+          printf 'Checked-out commit: %s\n' "$(git rev-parse HEAD)"
 
       - name: Validate repository
         shell: bash
