@@ -27,6 +27,10 @@ class TestApplication(unittest.TestCase):
             greet("O'Connor"),
             "Hello, O'Connor!"
         )
-
+    def test_greet_unicode_name(self):
+        self.assertEqual(
+            greet("José"),
+            "Hello, José!"
+        )
 if __name__ == "__main__":
     unittest.main()
