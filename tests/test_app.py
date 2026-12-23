@@ -22,7 +22,11 @@ class TestApplication(unittest.TestCase):
             greet("GitHub Actions"),
             "Hello, GitHub Actions!"
         )
-
+    def test_greet_name_with_apostrophe(self):
+        self.assertEqual(
+            greet("O'Connor"),
+            "Hello, O'Connor!"
+        )
 
 if __name__ == "__main__":
     unittest.main()
