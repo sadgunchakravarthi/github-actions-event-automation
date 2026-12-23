@@ -51,13 +51,7 @@ jobs:
       - name: Display event metadata
         if: inputs.show_metadata == true
         shell: bash
-        run: |
-          echo "===== Event Metadata ====="
-          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
-          printf 'Repository: %s\n' "$GITHUB_REPOSITORY"
-          printf 'Reference: %s\n' "$GITHUB_REF"
-          printf 'Commit SHA: %s\n' "$GITHUB_SHA"
-          printf 'Actor: %s\n' "$GITHUB_ACTOR"
+        run: python3 scripts/inspect-event.py
 
       - name: Run full validation
         if: inputs.validation_mode == 'full'
