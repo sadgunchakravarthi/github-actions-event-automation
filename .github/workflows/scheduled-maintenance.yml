@@ -1,0 +1,52 @@
+name: Scheduled Repository Maintenance
+
+on:
+  schedule:
+    - cron: "40 12 * * *"
+      timezone: "Asia/Kolkata"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-health-check:
+    name: Repository Health Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Display execution information
+        shell: bash
+        run: |
+          echo "===== Execution Information ====="
+
+          printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Reference: %s\n' "$GITHUB_REF"
+          printf 'Commit: %s\n' "$GITHUB_SHA"
+
+          printf 'UTC time: %s\n' "$(date -u)"
+          printf 'IST time: %s\n' "$(TZ=Asia/Kolkata date)"
+
+      - name: Display configured schedule
+        if: github.event_name == 'schedule'
+        shell: bash
+        env:
+          CRON_EXPRESSION: ${{ github.event.schedule }}
+        run: |
+          printf 'Cron expression: %s\n' "$CRON_EXPRESSION"
+
+      - name: Perform repository health check
+        shell: bash
+        run: bash scripts/validate-repository.sh
+
+      - name: Display maintenance result
+        shell: bash
+        run: |
+          echo "Repository health check completed successfully."
+          echo "No repository files were modified remotely."
